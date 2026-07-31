@@ -3,8 +3,11 @@ import path from "path";
 const contentFiles = [
   "00_core.js",
   "10_storage.js",
+  "15_analytics.js",
   "20_dom.js",
+  "25_ai.js",
   "30_ui.js",
+  "35_ui_charts.js",
   "40_features.js",
   "50_runtime.js",
 ];

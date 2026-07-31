@@ -29,9 +29,9 @@ describe("ChronoChat export and storage", () => {
         </main>
       `,
       storageSeed: {
-        jtch_v2_prefs: { compact: true, previewLen: 180 },
-        jtch_v2_theme: "light",
-        jtch_v2_sidebar_width: 420,
+        jtch_v3_prefs: { compact: true, previewLen: 180 },
+        jtch_v3_theme: "light",
+        jtch_v3_sidebar_width: 420,
       },
     });
 

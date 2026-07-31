@@ -233,12 +233,14 @@
         return {
           fullText: `Code: ${codeText}`,
           previewText: `Code: ${codeText}`,
+          contentHtml: clone.innerHTML,
         };
       }
 
       return {
         fullText: text,
         previewText: text,
+        contentHtml: clone.innerHTML,
       };
     }
 
@@ -292,6 +294,7 @@
         role: inferRole(node, index),
         preview: content.previewText,
         fullText: content.fullText,
+        contentHtml: content.contentHtml || "",
         domNode: node,
       });
       return messages;

@@ -139,11 +139,11 @@ describe("ChronoChat content script", () => {
     await flushAsync();
     document.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
 
-    expect(ns.state.ui.sidebarWidth).toBe(396);
-    expect(sidebar.style.getPropertyValue("width")).toBe("396px");
+    expect(ns.state.ui.sidebarWidth).toBe(400);
+    expect(sidebar.style.getPropertyValue("width")).toBe("400px");
     expect(sidebar.style.getPropertyPriority("width")).toBe("important");
     expect(chrome.storage.local.set).toHaveBeenCalledWith(
-      expect.objectContaining({ jtch_v2_sidebar_width: 396 }),
+      expect.objectContaining({ jtch_v3_sidebar_width: 400 }),
       expect.any(Function),
     );
   });
