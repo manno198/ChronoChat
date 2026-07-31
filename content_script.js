@@ -1,6 +1,6 @@
 // Generated file. Source: src/content/*.js
 /**
- * ChronoChat — Enhanced Core (00_core.js)
+ * GPTLens — Enhanced Core (00_core.js)
  * Global namespace, config, utils, and state — extended for v2.0
  */
 (function (root) {
@@ -14,7 +14,7 @@
   ns.bootstrapped = true;
 
   const DEBUG = false;
-  const logPrefix = "ChronoChat:";
+  const logPrefix = "GPTLens:";
   const noop = () => {};
 
   function logger(method) {
@@ -1530,7 +1530,7 @@
 })(globalThis);
 
 /**
- * ChronoChat — Enhanced UI Builder (30_ui.js)
+ * GPTLens — Enhanced UI Builder (30_ui.js)
  * Builds the sidebar DOM: tabs, message cards, stats panel, template library.
  * Premium glassmorphism design with micro-animations.
  */
@@ -1591,7 +1591,7 @@
     const sidebar = document.createElement("aside");
     sidebar.id = "chatgpt-nav-sidebar";
     sidebar.className = "jtch-sidebar";
-    sidebar.setAttribute("aria-label", "ChronoChat navigation");
+    sidebar.setAttribute("aria-label", "GPTLens navigation");
     sidebar.setAttribute("role", "complementary");
 
     // --- Header ---
@@ -1659,7 +1659,7 @@
         </svg>
       </div>
       <div class="jtch-brand">
-        <span class="jtch-brand-name">ChronoChat</span>
+        <span class="jtch-brand-name">GPTLens</span>
         <span id="message-count" class="jtch-count" aria-live="polite">0 msgs</span>
       </div>
     `;
@@ -1738,7 +1738,7 @@
     closeBtn.id = "sidebar-close";
     closeBtn.className = "jtch-icon-btn jtch-close-btn";
     closeBtn.title = "Close sidebar (Esc)";
-    closeBtn.setAttribute("aria-label", "Close ChronoChat sidebar");
+    closeBtn.setAttribute("aria-label", "Close GPTLens sidebar");
     closeBtn.appendChild(createSvgIcon(ICONS.close));
 
     actions.appendChild(themeBtn);
@@ -1871,7 +1871,7 @@
       className: "jtch-search-toggle",
       text: "🌐",
       label: "Search across all indexed conversations",
-      title: "Search across all conversations you've opened with ChronoChat",
+      title: "Search across all conversations you've opened with GPTLens",
     });
 
     searchToggles.appendChild(regexBtn);
@@ -2030,17 +2030,17 @@
     const btn = document.createElement("button");
     btn.id = "chatgpt-nav-toggle";
     btn.className = "jtch-toggle-button";
-    btn.setAttribute("aria-label", "Toggle ChronoChat sidebar");
+    btn.setAttribute("aria-label", "Toggle GPTLens sidebar");
     btn.setAttribute("aria-pressed", "false");
     btn.setAttribute("aria-hidden", "false");
-    btn.title = "Open ChronoChat (Ctrl+J)";
+    btn.title = "Open GPTLens (Ctrl+J)";
     btn.innerHTML = `
       <svg class="jtch-toggle-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="16" cy="16" r="8" stroke="white" stroke-width="1.8" fill="none"/>
         <path d="M16 8 L16 16 L21 19" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="16" cy="16" r="1.5" fill="white"/>
       </svg>
-      <span class="jtch-toggle-label">Chrono</span>
+      <span class="jtch-toggle-label">GPTLens</span>
     `;
     return btn;
   }
@@ -3751,7 +3751,7 @@ ${msgs.map(m => `<div class="msg ${m.role}"><div class="role">${m.role === "assi
     startRouteWatcher();
     startThemeWatcher();
     listen(root, "beforeunload", cleanup);
-    ns.log.info("ChronoChat v2.0 initialized");
+    ns.log.info("GPTLens v2.0 initialized");
   }
 
   if (document.readyState === "loading") {

@@ -12,7 +12,7 @@
     try {
       chrome.tabs.sendMessage(tabId, { action: "toggle-sidebar" });
     } catch (error) {
-      console.error("ChronoChat: Failed to send toggle message", tabId, error);
+      console.error("GPTLens: Failed to send toggle message", tabId, error);
     }
   }
 

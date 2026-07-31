@@ -1,16 +1,16 @@
-# ChronoChat
+# GPTLens
 
 Navigate long ChatGPT conversations with clarity.
 
-![ChronoChat banner](assets/github/chronochat-banner.svg)
+![GPTLens banner](assets/github/chronochat-banner.svg)
 
-ChronoChat is a **Manifest V3 browser extension** for ChatGPT that injects a resizable conversation-map sidebar on the right side of the page. It helps you scan long threads, filter by role, search instantly, and jump back to the exact message you need — without ever leaving the chat.
+GPTLens is a **Manifest V3 browser extension** for ChatGPT that injects a resizable conversation-map sidebar on the right side of the page. It helps you scan long threads, filter by role, search instantly, and jump back to the exact message you need — without ever leaving the chat.
 
 ---
 
 ## Table of Contents
 
-- [Why ChronoChat](#why-chronochat)
+- [Why GPTLens](#why-gptlens)
 - [Features](#features)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 - [Privacy](#privacy)
@@ -33,7 +33,7 @@ ChronoChat is a **Manifest V3 browser extension** for ChatGPT that injects a res
 
 ---
 
-## Why ChronoChat
+## Why GPTLens
 
 - Built for long ChatGPT sessions that become hard to navigate
 - Designed to feel visually coherent with ChatGPT's own UI — not competing with it
@@ -56,7 +56,7 @@ ChronoChat is a **Manifest V3 browser extension** for ChatGPT that injects a res
 | **Focus Mode** | Dims every message on the page except the one you've selected (press `f`) |
 | **AI Summary** | One-click conversation summary using Chrome's on-device Summarization API when available, with a private extractive fallback when it isn't |
 | **Analytics Tab** | Stat cards, word-ratio ring, a conversation timeline + density heatmap, a recent-message-length bar chart, and TF-IDF topic tags (click a tag to search for it) |
-| **Multi-Conversation Search** | Toggle the 🌐 search mode to search across every conversation you've opened with ChronoChat active, and jump straight back into one |
+| **Multi-Conversation Search** | Toggle the 🌐 search mode to search across every conversation you've opened with GPTLens active, and jump straight back into one |
 | **Page Reading Progress** | A thin progress bar fixed to the top of the ChatGPT page that tracks your scroll position through the conversation |
 | **Rich-Text Copy** | Copying a message preserves its original formatting (falls back to plain text where the Clipboard API doesn't support it) |
 | **Auto-Open** | Optional per-device preference to automatically open the sidebar whenever you land on a conversation with messages |
@@ -74,7 +74,7 @@ ChronoChat is a **Manifest V3 browser extension** for ChatGPT that injects a res
 
 | Shortcut | Action |
 |---|---|
-| `Ctrl + J` / `Cmd + J` | Open or close the ChronoChat sidebar |
+| `Ctrl + J` / `Cmd + J` | Open or close the GPTLens sidebar |
 | `/` | Focus the search input |
 | `j` | Move selection to the next message |
 | `k` | Move selection to the previous message |
@@ -134,7 +134,7 @@ npm run build
 6. Click **Load unpacked**
 7. Select the project root directory (where `manifest.json` lives)
 
-The extension is now active. Navigate to `https://chatgpt.com` and click the **Chrono** pill button or press `Ctrl+J`.
+The extension is now active. Navigate to `https://chatgpt.com` and click the **GPTLens** pill button or press `Ctrl+J`.
 
 ### Firefox
 
@@ -209,7 +209,7 @@ npm run build:minify         # Minifies JS (terser) and CSS (clean-css)
 ## Project Structure
 
 ```
-ChronoChat/
+GPTLens/
 ├── manifest.json               # Extension manifest (MV3)
 ├── package.json                # Node scripts, Jest config, dependencies
 ├── .babelrc                    # Babel config for Jest transforms
@@ -667,7 +667,7 @@ All keys are prefixed `jtch_v3_` to namespace them away from the host page's own
 | `jtch_v3_bm_{conversationId}` | `{ [messageIndex]: { note, collectionId, createdAt } }` | Per-conversation bookmarks, keyed by message index |
 | `jtch_v3_collections` | `[{ id, name, color, createdAt }]` | Named bookmark collections |
 | `jtch_v3_templates` | `[{ id, name, category, content, usageCount, isBuiltIn, createdAt }]` | Prompt template library (built-ins merged in automatically) |
-| `jtch_v3_conv_index` | `{ [conversationId]: { title, snippet, messageCount, updatedAt } }` | Opportunistic index of conversations visited with ChronoChat active, used by multi-conversation search; capped at `maxIndexedConversations` entries |
+| `jtch_v3_conv_index` | `{ [conversationId]: { title, snippet, messageCount, updatedAt } }` | Opportunistic index of conversations visited with GPTLens active, used by multi-conversation search; capped at `maxIndexedConversations` entries |
 
 Values are normalized on load: unknown theme strings default to `"system-like"`, out-of-range widths are clamped, and missing prefs fall back to defaults. Nothing in this schema is ever sent anywhere — it's all local `chrome.storage.local` (falling back to `localStorage`).
 

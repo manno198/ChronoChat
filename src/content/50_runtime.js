@@ -485,7 +485,7 @@
     startRouteWatcher();
     startThemeWatcher();
     listen(root, "beforeunload", cleanup);
-    ns.log.info("ChronoChat v2.0 initialized");
+    ns.log.info("GPTLens v2.0 initialized");
   }
 
   if (document.readyState === "loading") {

@@ -1,5 +1,5 @@
 {
-  "name": "chronochat",
+  "name": "gptlens",
   "version": "1.0.0",
   "description": "A browser extension for ChatGPT that makes long conversations easier to navigate with search, filters, keyboard shortcuts, and fast jump navigation.",
   "main": "content_script.js",
@@ -55,7 +55,7 @@
     ]
   },
   "keywords": [],
-  "author": "ChronoChat",
+  "author": "GPTLens",
   "license": "ISC",
   "devDependencies": {
     "@babel/core": "^7.29.0",

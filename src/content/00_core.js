@@ -1,5 +1,5 @@
 /**
- * ChronoChat — Enhanced Core (00_core.js)
+ * GPTLens — Enhanced Core (00_core.js)
  * Global namespace, config, utils, and state — extended for v2.0
  */
 (function (root) {
@@ -13,7 +13,7 @@
   ns.bootstrapped = true;
 
   const DEBUG = false;
-  const logPrefix = "ChronoChat:";
+  const logPrefix = "GPTLens:";
   const noop = () => {};
 
   function logger(method) {

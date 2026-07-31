@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ChronoChat",
+  "name": "GPTLens",
   "version": "1.0.0",
   "description": "Navigate long ChatGPT conversations with clarity. Includes search, filters, keyboard shortcuts, and fast jump navigation.",
-  "author": "ChronoChat",
+  "author": "GPTLens",
   "homepage_url": "https://github.com/sickn33/chronochat",
   "icons": {
     "16": "assets/icons/icon-16.png",
@@ -30,7 +30,7 @@
     "service_worker": "service_worker.js"
   },
   "action": {
-    "default_title": "ChronoChat",
+    "default_title": "GPTLens",
     "default_icon": {
       "16": "assets/icons/icon-16.png",
       "32": "assets/icons/icon-32.png",
@@ -44,7 +44,7 @@
         "default": "Ctrl+J",
         "mac": "Command+J"
       },
-      "description": "Apri/chiudi la sidebar ChronoChat"
+      "description": "Apri/chiudi la sidebar GPTLens"
     }
   }
 }
