@@ -1,9 +1,4 @@
 # GPTLens
-
-Navigate long ChatGPT conversations with clarity.
-
-![GPTLens banner](assets/github/chronochat-banner.svg)
-
 GPTLens is a **Manifest V3 browser extension** for ChatGPT that injects a resizable conversation-map sidebar on the right side of the page. It helps you scan long threads, filter by role, search instantly, and jump back to the exact message you need — without ever leaving the chat.
 
 ---
