@@ -1,39 +1,34 @@
-# GPTLens
-GPTLens is a **Manifest V3 browser extension** for ChatGPT that injects a resizable conversation-map sidebar on the right side of the page. It helps you scan long threads, filter by role, search instantly, and jump back to the exact message you need — without ever leaving the chat.
+<div align="center">
+
+# 🔎 GPTLens
+
+**A local-first conversation map for ChatGPT.**
+Navigate long threads, search across every chat you've opened, bookmark key messages, and export entire conversations — all from a sidebar that lives right next to ChatGPT.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue.svg)](#)
+[![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)](#)
+[![Coverage](https://img.shields.io/badge/coverage-65%25-orange.svg)](#testing)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](#contributing)
+
+</div>
 
 ---
 
-## Table of Contents
+## Overview
 
-- [Why GPTLens](#why-gptlens)
-- [Features](#features)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [Privacy](#privacy)
-- [Supported Hosts](#supported-hosts)
-- [Installation](#installation)
-- [Development](#development)
-- [Project Structure](#project-structure)
-- [Architecture](#architecture)
-  - [Namespace & Global State](#namespace--global-state)
-  - [Module Breakdown](#module-breakdown)
-  - [Build Pipeline](#build-pipeline)
-  - [Service Worker](#service-worker)
-  - [Styling System](#styling-system)
-- [Configuration Reference](#configuration-reference)
-- [Storage Schema](#storage-schema)
-- [Testing](#testing)
-- [Scripts Reference](#scripts-reference)
-- [Contributing](#contributing)
-- [License](#license)
+**GPTLens** is a Manifest V3 browser extension that injects a resizable conversation-map sidebar directly into the ChatGPT interface. Long AI conversations are hard to scan — GPTLens fixes that by giving you a live, searchable outline of every message, plus tools for bookmarking, organizing, summarizing, and exporting your chats without ever leaving the page.
+
+Everything runs **entirely client-side**. There is no backend, no telemetry, and no remote runtime code — your conversations never leave your browser.
 
 ---
 
 ## Why GPTLens
 
-- Built for long ChatGPT sessions that become hard to navigate
-- Designed to feel visually coherent with ChatGPT's own UI — not competing with it
-- Entirely local: no backend, no analytics, no remote runtime assets
-- Works across both ChatGPT domains (`chat.openai.com` and `chatgpt.com`)
+- 🧵 Built for long ChatGPT sessions that become difficult to navigate
+- 🎨 Designed to feel visually native to ChatGPT, not like a bolted-on tool
+- 🔒 Entirely local — no backend, no analytics, no third-party requests
+- 🌐 Works across both ChatGPT domains (`chat.openai.com` and `chatgpt.com`)
 
 ---
 
@@ -41,27 +36,25 @@ GPTLens is a **Manifest V3 browser extension** for ChatGPT that injects a resiza
 
 | Feature | Description |
 |---|---|
-| **Conversation Map** | Right-side sidebar listing every message in the current chat |
-| **Role Filters** | Filter by `All`, `You` (user), `AI` (assistant), or `★ Saved` (bookmarked) |
-| **Text Search** | Real-time search with optional regex and case-sensitivity modes |
-| **Keyboard Navigation** | Full keyboard support for opening, searching, jumping, bookmarking, and focus mode |
-| **Bookmarks** | Star any message (click or press `b`); persisted per-conversation via `chrome.storage.local` |
-| **Collections** | Group bookmarks into named collections; drag a bookmarked message onto a collection chip to file it, click a chip to filter by it |
-| **Prompt Templates** | Save, search, categorize, and one-click-copy reusable prompt snippets, with built-in starter templates |
-| **Focus Mode** | Dims every message on the page except the one you've selected (press `f`) |
-| **AI Summary** | One-click conversation summary using Chrome's on-device Summarization API when available, with a private extractive fallback when it isn't |
-| **Analytics Tab** | Stat cards, word-ratio ring, a conversation timeline + density heatmap, a recent-message-length bar chart, and TF-IDF topic tags (click a tag to search for it) |
-| **Multi-Conversation Search** | Toggle the 🌐 search mode to search across every conversation you've opened with GPTLens active, and jump straight back into one |
-| **Page Reading Progress** | A thin progress bar fixed to the top of the ChatGPT page that tracks your scroll position through the conversation |
-| **Rich-Text Copy** | Copying a message preserves its original formatting (falls back to plain text where the Clipboard API doesn't support it) |
-| **Auto-Open** | Optional per-device preference to automatically open the sidebar whenever you land on a conversation with messages |
-| **Export** | Download the conversation as `JSON`, `CSV`, `Markdown`, or a styled standalone `HTML` file — bookmarks are included in every format |
-| **Resizable Sidebar** | Drag the left edge to adjust width (280–560 px); persisted across sessions |
-| **Theme-Aware UI** | Follows ChatGPT's dark/light theme automatically; can be overridden |
-| **Compact Mode** | Denser message list for power users |
-| **Preview Length** | Configurable message preview length (80–220 chars) |
-| **Virtual List** | Pages large conversations (> 80 messages) to keep the list fast |
-| **Keyboard Shortcut Cheatsheet** | Press `?` to see every shortcut in an in-sidebar overlay |
+| **Conversation Map** | A right-side sidebar listing every message in the current chat |
+| **Role Filters** | Filter by `All`, `You`, `AI`, or `★ Saved` (bookmarked) |
+| **Instant Search** | Real-time search with optional regex and case-sensitivity |
+| **Keyboard Navigation** | Full keyboard control for search, jump, bookmark, and focus mode |
+| **Bookmarks** | Star any message; persisted per-conversation locally |
+| **Collections** | Group bookmarks into named, color-coded collections via drag-and-drop |
+| **Prompt Templates** | Save, categorize, and one-click-copy reusable prompt snippets |
+| **Focus Mode** | Dim everything except the message you're reading |
+| **AI Summary** | On-device summarization (Chrome's Summarization API) with a private extractive fallback |
+| **Analytics Tab** | Stat cards, a word-ratio ring, a timeline + density heatmap, message-length trends, and TF-IDF topic tags |
+| **Multi-Conversation Search** | Search across every conversation you've opened with GPTLens active |
+| **Reading Progress Bar** | A slim progress indicator tracking scroll position through the page |
+| **Rich-Text Copy** | Copy messages with formatting intact (plain-text fallback where unsupported) |
+| **Auto-Open** | Automatically open the sidebar on conversations that already have messages |
+| **Export** | Download conversations as `JSON`, `CSV`, `Markdown`, or standalone `HTML` |
+| **Resizable Sidebar** | Drag to resize (280–560px), persisted across sessions |
+| **Theme-Aware UI** | Matches ChatGPT's dark/light theme, or set manually |
+| **Compact Mode** | A denser layout for power users |
+| **Virtual List** | Efficient paging for conversations with 80+ messages |
 
 ---
 
@@ -69,26 +62,161 @@ GPTLens is a **Manifest V3 browser extension** for ChatGPT that injects a resiza
 
 | Shortcut | Action |
 |---|---|
-| `Ctrl + J` / `Cmd + J` | Open or close the GPTLens sidebar |
+| `Ctrl+J` / `Cmd+J` | Open or close the sidebar |
 | `/` | Focus the search input |
-| `j` | Move selection to the next message |
-| `k` | Move selection to the previous message |
-| `Enter` | Scroll the page to the selected message |
-| `b` | Bookmark (or un-bookmark) the selected message |
+| `j` / `k` | Move selection down / up |
+| `Enter` | Scroll to the selected message |
+| `b` | Bookmark / un-bookmark the selected message |
 | `f` | Toggle Focus Mode |
-| `?` | Show the keyboard-shortcut cheatsheet |
-| `Esc` | Clear search term (if search is focused), close the cheatsheet, or close the sidebar |
+| `?` | Show the shortcut cheatsheet |
+| `Esc` | Clear search, close cheatsheet, or close sidebar |
 
-> Shortcuts `j`, `k`, `/`, `Enter`, `b`, `f`, and `?` are suppressed while any typing target (input, textarea, contenteditable) outside the search box is focused.
+> Shortcuts are automatically suppressed while typing in any input, textarea, or contenteditable field outside of search.
+
+---
+
+## Architecture
+
+GPTLens is a pure content-script extension: it has no server component and communicates with the host page (ChatGPT) through the DOM, and with itself through a single global namespace object. A lightweight service worker only exists to relay keyboard commands and toolbar clicks.
+
+### High-Level Architecture Diagram
+
+```mermaid
+flowchart TB
+    subgraph Browser["Browser"]
+        subgraph SW["Service Worker (background)"]
+            CMD["chrome.commands<br/>(Ctrl+J)"]
+            ACT["chrome.action<br/>(toolbar icon click)"]
+        end
+
+        subgraph Page["ChatGPT Tab (chatgpt.com / chat.openai.com)"]
+            DOM["ChatGPT DOM<br/>(conversation turns)"]
+
+            subgraph CS["Content Script — window.__JTC__"]
+                CORE["Core<br/>config · state · utils"]
+                DOMP["DOM Parser<br/>role detection · message extraction"]
+                ANALYTICS["Analytics Engine<br/>TF-IDF · readability · stats"]
+                AI["AI Integration<br/>on-device summarizer + fallback"]
+                UI["UI Builder<br/>sidebar · tabs · overlays"]
+                CHARTS["Chart Components<br/>SVG rings · bars · heatmap"]
+                FEATURES["Features<br/>search · bookmarks · export · theme"]
+                RUNTIME["Runtime<br/>init · observers · event binding"]
+            end
+
+            SIDEBAR["Rendered Sidebar UI"]
+        end
+
+        STORAGE[("chrome.storage.local<br/>(localStorage fallback)")]
+    end
+
+    CMD -->|"toggle-sidebar message"| RUNTIME
+    ACT -->|"toggle-sidebar message"| RUNTIME
+
+    DOM -->|"MutationObserver"| RUNTIME
+    RUNTIME --> DOMP
+    DOMP -->|"message objects"| CORE
+    CORE --> ANALYTICS
+    CORE --> FEATURES
+    ANALYTICS --> CHARTS
+    FEATURES --> UI
+    CHARTS --> UI
+    AI --> FEATURES
+    UI --> SIDEBAR
+    SIDEBAR -->|"scroll / dim"| DOM
+
+    FEATURES <-->|"read / write prefs, bookmarks,<br/>collections, templates, index"| STORAGE
+    RUNTIME -->|"load on init"| STORAGE
+
+    style STORAGE fill:#2d2d2d,stroke:#666,color:#fff
+    style SW fill:#1a1a2e,stroke:#666,color:#fff
+    style CS fill:#16213e,stroke:#666,color:#fff
+```
+
+### Runtime Workflow Diagram
+
+This shows what happens from the moment GPTLens is triggered to the moment the sidebar reflects the current conversation:
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant SW as Service Worker
+    participant RT as Runtime (50_runtime.js)
+    participant ST as Storage (10_storage.js)
+    participant DP as DOM Parser (20_dom.js)
+    participant AN as Analytics (15_analytics.js)
+    participant FT as Features (40_features.js)
+    participant UI as UI / Sidebar
+
+    U->>SW: Press Ctrl+J or click toolbar icon
+    SW->>RT: chrome.runtime.onMessage("toggle-sidebar")
+    RT->>ST: storage.load() — restore prefs, theme, width
+    RT->>UI: ensureUiRoot() — build sidebar if absent
+    RT->>DP: collectMessages() — scan ChatGPT DOM
+    DP-->>RT: message[] { role, preview, fullText, domNode }
+    RT->>AN: computeStats(messages)
+    AN-->>RT: stats { topics, heatmap, wordRatio, ... }
+    RT->>FT: renderFiltersAndMessages()
+    FT->>UI: render message list, stats tab, templates tab
+    RT->>RT: startObserver() + startRouteWatcher()
+
+    Note over U,UI: Sidebar is now visible and interactive
+
+    U->>UI: Search / filter / bookmark / jump
+    UI->>FT: applySearchState() / toggleBookmark() / selectMessage()
+    FT->>ST: persist bookmarks / prefs (debounced)
+    FT->>UI: re-render affected sections
+
+    Note over U,DP: On SPA navigation to a new conversation
+    RT->>RT: routeWatcher detects URL change
+    RT->>ST: reloadBookmarksForConversation(newId)
+    RT->>DP: re-collect messages for new conversation
+    RT->>UI: refresh sidebar (auto-open if enabled)
+```
+
+### Module Breakdown
+
+Content-script modules load in a fixed numeric-prefix order — each module assumes the namespace objects from earlier modules already exist on `globalThis.__JTC__`.
+
+| Module | Responsibility |
+|---|---|
+| `00_core.js` | Namespace bootstrap, config, constants, pure utilities, and the mutable state tree |
+| `10_storage.js` | Reads/writes `chrome.storage.local` (with `localStorage` fallback); manages prefs, bookmarks, collections, templates, and the conversation search index |
+| `15_analytics.js` | TF-IDF topic extraction, readability scoring, message statistics, timeline/heatmap bucketing |
+| `20_dom.js` | Resilient, selector-priority DOM scanning; role inference; message extraction |
+| `25_ai.js` | On-device summarization via Chrome's AI APIs, with a fully local extractive fallback |
+| `30_ui.js` | Builds the sidebar, tabs, toggle button, focus overlay, and page-progress bar from JS (no templates, no Shadow DOM) |
+| `35_ui_charts.js` | Pure SVG/DOM chart components — ring, bar chart, timeline, heatmap, topic tags |
+| `40_features.js` | All interactive logic — search, filters, bookmarks, collections, templates, export, theme, cross-conversation search |
+| `50_runtime.js` | Initialization, event binding, `MutationObserver`, SPA route watching, drag-and-drop, resize handling |
+
+### Namespace & State
+
+All runtime state lives under a single global namespace, `window.__JTC__`, bootstrapped once per page load. This avoids polluting the host page and keeps the entire extension state inspectable from DevTools. Each module attaches its own API as a sub-object (`ns.storage`, `ns.dom`, `ns.ui`, `ns.features`, …), and reads/writes a shared state tree split into `ui`, `conversation`, `bookmarks`, `collections`, `templates`, and `runtime` branches.
+
+---
+
+## Storage Schema
+
+All keys are namespaced with a `jtch_v3_` prefix to avoid colliding with the host page's own storage usage. Everything is stored locally — nothing is ever transmitted anywhere.
+
+| Key | Type | Description |
+|---|---|---|
+| `jtch_v3_prefs` | object | UI preferences: compact mode, preview length, focus mode, active tab, auto-open |
+| `jtch_v3_theme` | string | Theme override: `dark`, `light`, or `system-like` |
+| `jtch_v3_sidebar_width` | number | Persisted sidebar width in pixels |
+| `jtch_v3_bm_{conversationId}` | object | Per-conversation bookmarks keyed by message index |
+| `jtch_v3_collections` | array | Named, color-coded bookmark collections |
+| `jtch_v3_templates` | array | Saved prompt templates (built-ins merged in automatically) |
+| `jtch_v3_conv_index` | object | Rolling index of visited conversations, used for multi-conversation search |
 
 ---
 
 ## Privacy
 
 - No message content is ever sent to an external server
-- No analytics or telemetry
+- No analytics or telemetry of any kind
 - No remote fonts, scripts, or third-party runtime requests
-- All preferences are stored locally via `chrome.storage.local`, with `localStorage` as a fallback
+- All data is stored locally via `chrome.storage.local`, with `localStorage` as a fallback
 
 ---
 
@@ -106,38 +234,32 @@ https://chatgpt.com/*
 ### Chrome / Chromium (Developer Mode)
 
 1. **Clone the repository**
-
-```bash
-git clone https://github.com/sickn33/chronochat.git
-cd chronochat
-```
-
+   ```bash
+   git clone https://github.com/manno198/GPTLens.git
+   cd GPTLens
+   ```
 2. **Install dependencies**
-
-```bash
-npm install
-```
-
+   ```bash
+   npm install
+   ```
 3. **Build the extension**
-
-```bash
-npm run build
-```
-
+   ```bash
+   npm run build
+   ```
 4. Open `chrome://extensions/`
 5. Enable **Developer Mode** (top-right toggle)
 6. Click **Load unpacked**
-7. Select the project root directory (where `manifest.json` lives)
+7. Select the project root directory (the folder containing `manifest.json`)
 
-The extension is now active. Navigate to `https://chatgpt.com` and click the **GPTLens** pill button or press `Ctrl+J`.
+Navigate to `https://chatgpt.com`, then click the **GPTLens** pill button or press `Ctrl+J` to open the sidebar.
 
 ### Firefox
 
-The project targets Chromium MV3 primarily. The content script behaviour is compatible, but the background service worker API (`chrome.commands`, `chrome.action`) should be verified before shipping a Firefox release build.
+The project primarily targets Chromium's Manifest V3. Content-script behavior is largely compatible, but background APIs (`chrome.commands`, `chrome.action`) should be verified before shipping a Firefox build.
 
 ### Packaged Build
 
-To create a distributable `.zip`:
+To produce a distributable `.zip`:
 
 ```bash
 npm run package:extension
@@ -154,49 +276,26 @@ The archive is written to `packages/chronochat-extension.zip`.
 - Node.js (LTS recommended)
 - npm
 
-### Install dependencies
+### Setup
 
 ```bash
 npm install
-```
-
-### Run tests
-
-```bash
-npm test
-```
-
-Tests run under Jest with jsdom. Coverage thresholds are enforced (65 % lines/functions/statements, 50 % branches).
-
-```bash
-# Watch mode
-npm run test:watch
-
-# Serialized (required when tests share DOM globals)
-npm test -- --runInBand
-```
-
-### Full validation gate
-
-Runs tests then builds all outputs:
-
-```bash
-npm run validate
-```
-
-### Build only
-
-```bash
 npm run build
 ```
 
-Individual build steps:
+### Build Steps
 
 ```bash
 npm run build:content        # Concatenates src/content/*.js → content_script.js
 npm run build:service-worker # Copies src/service_worker.js → service_worker.js
 npm run build:style          # Copies src/style.css → style.css
 npm run build:minify         # Minifies JS (terser) and CSS (clean-css)
+```
+
+### Full Validation Gate
+
+```bash
+npm run validate   # runs tests, then builds all outputs
 ```
 
 ---
@@ -209,532 +308,118 @@ GPTLens/
 ├── package.json                # Node scripts, Jest config, dependencies
 ├── .babelrc                    # Babel config for Jest transforms
 │
-├── src/                        # Source files (edit these, not the root outputs)
-│   ├── content/                # Content script modules (loaded in numeric-prefix order)
+├── src/
+│   ├── content/
 │   │   ├── 00_core.js          # Namespace, config, constants, utils, state
-│   │   ├── 10_storage.js       # chrome.storage.local read/write with fallback; bookmarks, collections, templates, conversation index
-│   │   ├── 15_analytics.js     # TF-IDF topic extraction, conversation stats, readability, timeline/heatmap bucketing
-│   │   ├── 20_dom.js           # DOM parsing, role inference, message collection, rich-HTML capture
-│   │   ├── 25_ai.js            # Chrome on-device Summarization/Prompt API integration with extractive fallback
-│   │   ├── 30_ui.js            # Sidebar, tabs, toggle button, and page-chrome (focus overlay, page progress bar) construction
-│   │   ├── 35_ui_charts.js     # Pure SVG/DOM charts: word-ratio ring, bar chart, timeline, heatmap, panels
-│   │   ├── 40_features.js      # Search, filters, bookmarks, collections, templates, cross-conversation search, export, theme, selection logic
-│   │   └── 50_runtime.js       # Event binding, observers, init, route watching, drag-and-drop, scroll tracking
-│   ├── service_worker.js       # Background: command routing, action click
-│   └── style.css               # Source stylesheet (no remote imports)
+│   │   ├── 10_storage.js       # Persistence layer
+│   │   ├── 15_analytics.js     # TF-IDF, readability, stats
+│   │   ├── 20_dom.js           # DOM parsing & role inference
+│   │   ├── 25_ai.js            # On-device summarization
+│   │   ├── 30_ui.js            # Sidebar & page-chrome construction
+│   │   ├── 35_ui_charts.js     # SVG chart components
+│   │   ├── 40_features.js      # Interactive feature logic
+│   │   └── 50_runtime.js       # Init, observers, event binding
+│   ├── service_worker.js       # Background command routing
+│   └── style.css               # Source stylesheet
 │
-├── content_script.js           # Build output: concatenated content modules
-├── content_script.min.js       # Minified output (production)
-├── service_worker.js           # Build output: copied from src/
-├── style.css                   # Build output: copied from src/
-├── style.min.css               # Minified output (production)
+├── content_script.js           # Build output (concatenated)
+├── content_script.min.js       # Minified production output
+├── service_worker.js           # Build output
+├── style.css / style.min.css   # Build outputs
 │
-├── assets/
-│   ├── icons/                  # Extension icons (16, 32, 48, 128 px)
-│   ├── brand/                  # Brand assets
-│   └── github/                 # GitHub README assets (banner SVG)
-│
-├── scripts/
-│   ├── build-content.js        # Concatenation script for content modules
-│   ├── build-service-worker.js # Copy script for service worker
-│   ├── build-style.js          # Copy script for stylesheet
-│   └── package-extension.sh   # Zip packaging script
-│
-├── packages/
-│   └── chronochat-extension.zip  # Distributable archive
-│
-└── tests/
-    ├── content-script.integration.test.js   # Full sidebar integration tests
-    ├── export-and-storage.integration.test.js  # Export & storage tests
-    ├── features-v3.integration.test.js      # Bookmarks, templates, analytics, AI summary, focus mode, tabs
-    ├── features-v4.integration.test.js      # Collections, timeline/heatmap, cross-conv search, page progress, rich-text copy, auto-open
-    ├── service-worker.test.js               # Service worker unit tests
-    ├── build-and-style.test.js              # Build contract & asset tests
-    └── helpers/
-        └── runtime.js           # Test helpers: loadChronoChat, loadServiceWorker, flushAsync
-```
-
----
-
-## Architecture
-
-### Namespace & Global State
-
-All runtime state lives under a single global namespace object: `window.__JTC__` (also accessible as `globalThis.__JTC__`). This prevents variable pollution on the host page and makes the entire extension state inspectable in DevTools.
-
-The namespace is bootstrapped exactly once via a guard in `00_core.js`:
-
-```js
-if (existing && existing.bootstrapped) return;
-ns.bootstrapped = true;
-```
-
-Each subsequent module receives `ns` by reference (`const ns = root.__JTC__`) and attaches its own API as a sub-object (`ns.storage`, `ns.dom`, `ns.ui`, `ns.features`).
-
-### Module Breakdown
-
-Content modules load in numeric-prefix order (`00 → 10 → 15 → 20 → 25 → 30 → 35 → 40 → 50`); each module expects the namespace objects from earlier modules to already exist on `globalThis.__JTC__`.
-
-#### `00_core.js` — Core
-
-Defines the foundational objects that every other module reads from.
-
-| Object | Purpose |
-|---|---|
-| `ns.log` | Logging wrapper (`debug`, `info`, `warn`, `error`). Debug is a no-op unless `DEBUG = true`. |
-| `ns.config` | Runtime tuning values: sidebar dimensions, debounce delay, virtual list thresholds, `maxIndexedConversations`, `convIndexSnippetLength`, `heatmapBuckets`, etc. |
-| `ns.constants` | DOM selector arrays for message detection, filter names, storage keys, supported hostnames, built-in prompt templates |
-| `ns.utils` | Pure utility functions: `clamp`, `escapeRegExp`, `createDebouncer`, `isTypingTarget`, `isSupportedChatUrl`, `getConversationId`, `conversationIdToPath`, `createFilenameTimestamp`, `generateId`, `copyToClipboard`, `copyRichText` |
-| `ns.state` | Mutable runtime state tree split into `ui`, `conversation`, `bookmarks`, `collections`, `templates`, and `runtime` sub-trees |
-
-**State shape (abridged):**
-
-```js
-ns.state = {
-  ui: {
-    sidebarVisible, currentFilter, selectedMessageIndex,
-    sidebarWidth, compact, previewLen, themePreference, effectiveTheme,
-    exportMenuVisible, activeTab, shortcutHelpVisible, summaryVisible,
-    focusMode, autoOpen, activeCollectionId, crossConvSearch,
-    search: { term, isRegex, caseSensitive, lastError, matcher, lastValidMatcher, matchCount },
-    virtualization: { start },
-    templateSearch, templateCategory
-  },
-  conversation: { id, messages, visibleIndices, stats, statsStale },
-  bookmarks: { data: Map<messageIndex, { note, collectionId, createdAt }> },
-  collections: [{ id, name, color, createdAt }],
-  templates: [{ id, name, category, content, usageCount, isBuiltIn, createdAt }],
-  runtime: {
-    initialized, observer, routeWatcherId, cachedChatContainer,
-    lastUrl, cleanupFns, refreshDebounced, resizeFrame,
-    isResizing, resizeStartX, resizeStartWidth, hostThemeObserver,
-    focusModeOverlay, pageProgressScrollTarget, pageProgressHandler, pageProgressRaf
-  }
-}
-```
-
----
-
-#### `10_storage.js` — Storage
-
-Handles all persistence. Prefers `chrome.storage.local`; silently falls back to `localStorage` (useful in test environments).
-
-| Method | Description |
-|---|---|
-| `ns.storage.load()` | Reads all stored keys, normalizes values, populates `ns.state.ui`, loads bookmarks/templates/collections for the current conversation |
-| `ns.storage.persistPrefs()` | Saves `compact`, `previewLen`, `focusMode`, `statsVisible`, `activeTab`, `autoOpen` |
-| `ns.storage.persistTheme()` | Saves `themePreference` |
-| `ns.storage.persistSidebarWidth()` | Saves `sidebarWidth` |
-| `ns.storage.persistBookmarks()` / `reloadBookmarksForConversation(id)` | Per-conversation bookmark persistence and reload on route change |
-| `ns.storage.persistTemplates()` | Saves the full template list (merges in any new built-ins on load) |
-| `ns.storage.persistCollections()` | Saves the collections list |
-| `ns.storage.updateConversationIndex(id, meta)` | Upserts a `{ title, snippet, messageCount, updatedAt }` entry for the multi-conversation search index, evicting the oldest entries beyond `maxIndexedConversations` |
-| `ns.storage.loadConversationIndex()` / `searchConversationIndex(index, term)` | Reads the index and filters it by a case-insensitive substring match against title/snippet |
-
-Normalization helpers ensure values are always within acceptable ranges before being applied to state.
-
----
-
-#### `15_analytics.js` — Analytics Engine
-
-Client-side, zero-server-call text analysis.
-
-| Function | Description |
-|---|---|
-| `tokenize(text)` | Lowercases, strips punctuation, filters stop-words and short tokens |
-| `extractTopics(messages, topN)` | TF-IDF scoring across all messages; returns the top N `{ term, score }` keywords |
-| `computeFleschKincaid(text)` / `readingTimeMinutes(text)` | Readability score and estimated reading time |
-| `computeStats(messages)` | Aggregate conversation statistics: message/word counts per role, average lengths, reading time, readability, top topics, recent message-length series (`messageLengths`/`messageLabels` for the bar chart), and `heatmapBuckets` — a normalized density array (bucket count from `ns.config.heatmapBuckets`, default 24) used by the timeline/heatmap |
-| `enrichMessage(message)` | Adds `wordCount`, `hasCode`, `hasUrl`, `isQuestion`, `readingTime` to a raw message object |
-
----
-
-#### `20_dom.js` — DOM Parsing
-
-Responsible for reading the ChatGPT page DOM and producing a clean list of message objects.
-
-**Key functions:**
-
-| Function | Description |
-|---|---|
-| `safeQuerySelector(selectors, ctx)` | Tries each selector in array; returns first matching element or `null` |
-| `safeQuerySelectorAll(selectors, ctx)` | Deduplicates results across multiple selectors |
-| `getChatContainer()` | Finds the main chat scrollable container; caches while connected |
-| `detectHostTheme()` | Reads `document.documentElement.classList` and background luminance to determine dark/light |
-| `inferRole(node, index)` | Multi-layer role detection: `data-message-author-role` → nested attribute → `data-testid`/`aria-label`/class hints → index parity fallback |
-| `extractMessageContent(node)` | Clones a DOM node, strips buttons/icons/UI chrome, returns `{ fullText, previewText, contentHtml }` |
-| `collectMessages()` | Orchestrates the full scan: primary selectors → fallback selectors → root-only deduplication (messages under 8 meaningful characters are treated as noise and dropped) → content extraction → role assignment |
-
-**Message object shape:**
-
-```js
-{
-  index: Number,        // 0-based position in the conversation array
-  role: String,         // "user" | "assistant" | "unknown"
-  preview: String,      // text for display in the sidebar
-  fullText: String,     // text used for search matching
-  contentHtml: String,  // cleaned innerHTML, used for rich-text copy
-  domNode: Element      // live reference for scrollIntoView / focus-mode dimming
-}
-```
-
-**DOM Selector Strategy:**
-
-The module uses a priority-ordered selector list to stay resilient across ChatGPT DOM changes:
-
-1. `div[data-message-author-role]` — explicit role attribute (most reliable)
-2. `[data-testid*='conversation-turn']` — testid-based
-3. `.group\/conversation-turn` — Tailwind class-based
-4. `article[data-testid*='conversation-turn']` — article element variant
-5. Fallback: `[class*='message']`, `div[class*='group'][class*='w-full']`
-
----
-
-#### `25_ai.js` — Chrome Built-in AI Integration
-
-Uses Chrome's on-device Summarization/Prompt API (`window.ai`) when present, with a fully local extractive fallback otherwise — no external API calls either way.
-
-| Function | Description |
-|---|---|
-| `isAiApiAvailable()` / `hasSummarizer()` / `hasLanguageModel()` | Capability detection |
-| `initSummarizer()` | Lazily creates and caches a `key-points` summarizer session |
-| `summarizeConversation(messages)` | Summarizes the last 30 messages; returns `{ source: "chrome-ai" \| "extractive", summary, messageCount }` |
-| `extractiveFallbackSummary(messages)` | Bullet-point summary built from user messages and long assistant replies, used whenever the AI API is unavailable or fails |
-| `summarizeMessage(message)` / `suggestSearchTerms(text)` | Per-message summary tooltip text and language-model-assisted search term suggestions |
-
----
-
-#### `30_ui.js` — UI Builder
-
-Constructs all DOM elements from JavaScript (no HTML templates or Shadow DOM). This makes the extension entirely self-contained and immune to page template changes.
-
-**Sidebar structure (abridged):**
-
-```
-<aside id="chatgpt-nav-sidebar" class="jtch-sidebar">
-  <div class="jtch-header">           <!-- logo, brand, message count, action buttons, export menu -->
-  <div class="jtch-tab-nav">          <!-- Messages / Stats / Templates tabs -->
-  <div id="panel-messages">           <!-- filters, collections chip row, search row, message list, prefs -->
-  <div id="panel-stats">              <!-- stats tab content, populated by 40_features.js -->
-  <div id="panel-templates">          <!-- template search/categories/list -->
-  <div id="jtch-progress-bar">        <!-- sidebar progress bar: selected-message position -->
-  <div id="jtch-summary-panel">       <!-- AI summary overlay -->
-  <div id="jtch-shortcut-overlay">    <!-- keyboard shortcut cheatsheet -->
-  <div id="sidebar-resize-handle">    <!-- drag target for width resize -->
-</aside>
-```
-
-A floating `<button id="chatgpt-nav-toggle">`, a full-page `<div id="jtch-focus-overlay">`, and a fixed `<div id="jtch-page-progress">` (page-level reading progress bar, independent of the sidebar's own progress bar) are appended to `document.body` separately by `ensureUiRoot()`.
-
----
-
-#### `35_ui_charts.js` — Chart Components
-
-Pure SVG/DOM data visualizations — no external chart library.
-
-| Function | Description |
-|---|---|
-| `createWordRatioRing(userWords, assistantWords)` | SVG donut showing the user/assistant word split |
-| `createBarChart(values, labels)` | Mini bar chart of recent message lengths |
-| `createTimeline(messages)` | Horizontal strip of clickable, role-colored segments (one per message, width by word count) — clicking one jumps to that message |
-| `createHeatmap(buckets)` | Horizontal density strip from `stats.heatmapBuckets`, showing which parts of the conversation had the most back-and-forth |
-| `createTopicTag(term, score, maxScore)` | Clickable keyword chip; clicking searches for that term |
-| `createStatsPanel(stats, messages)` | Composes all of the above into the Stats tab's content |
-| `createProgressBar()` / `updateProgressBar(index, total)` | The sidebar's own progress bar (selected-message position) |
-| `createSummaryPanel()` / `createShortcutHelp()` | AI summary overlay and keyboard-shortcut cheatsheet markup |
-
----
-
-#### `40_features.js` — Features
-
-Contains all interactive logic. Reads from and writes to `ns.state`.
-
-**Search:**
-- `compileSearchPattern(term, isRegex, caseSensitive)` — builds a `RegExp` matcher or returns an error string
-- `applySearchState(partial)` — merges partial search state, recompiles matcher, re-renders; keeps last valid matcher on regex error
-- `doesMessageMatch(message)` — tests `fullText` and `preview` against the current matcher
-
-**Rendering:**
-- `computeVisibleIndices()` — applies role filter, active-collection sub-filter, and search filter; returns matching message indices
-- `getVirtualWindow(indices)` — slices the index list to the current page window
-- `renderMessageList(windowIndices, canLoadOlder)` — rebuilds `<ul>` content
-- `renderFiltersAndMessages()` — coordinates all render sub-steps, branching to `renderCrossConvResults()` when cross-conversation search is active
-
-**Selection & Navigation:**
-- `selectMessage(index)` / `selectRelativeMessage(step)` / `clearSelection()`
-- `scrollToMessage(index)` — `scrollIntoView` + temporary CSS highlight animation
-
-**Bookmarks & Collections:**
-- `toggleBookmark(index)` / `bookmarkSelectedMessage()` / `isBookmarked(index)`
-- `addCollection(name)` / `deleteCollection(id)` / `assignBookmarkToCollection(index, collectionId)` / `setActiveCollection(id)`
-
-**Templates:**
-- `addTemplate(name, content, category)` / `useTemplate(id)` (copies to clipboard) / `deleteTemplate(id)` / `renderTemplateList()`
-
-**Focus Mode & Shortcut Help:**
-- `toggleFocusMode()` / `applyFocusHighlight(index)` / `clearFocusHighlight()` — dims every message on the page except the selected one via a `.jtch-focus-dimmed` class
-- `toggleShortcutHelp()`
-
-**AI Summary:**
-- `triggerAiSummary()` — calls `ns.ai.summarizeConversation()` and renders the result (or the extractive fallback) into the summary panel
-
-**Multi-conversation search:**
-- `toggleCrossConvSearch()` / `renderCrossConvResults()` — searches `ns.storage.searchConversationIndex()` instead of the current conversation
-- `openConversationResult(conversationId)` — navigates to a result via `ns.utils.conversationIdToPath()`
-
-**Theme:**
-- `cycleThemePreference()` — rotates `system-like → dark → light → …`
-- `updateThemeUi()` — applies `theme-dark` / `theme-light` class to sidebar and toggle
-
-**Export:**
-- `buildExportPayload()` — maps messages to `{ index, role, content, wordCount, bookmarked }`
-- `generateJSON(messages)` — JSON with conversation metadata wrapper (includes `bookmarkCount`)
-- `generateCSV(messages)` — CSV with formula-injection sanitization (`=`, `+`, `-`, `@` prefix guard)
-- `generateMarkdown(messages)` — structured Markdown with timestamp, `★` marker on bookmarked messages
-- `generateHTML(messages)` — styled, standalone print-friendly HTML export
-- `exportConversation(format)` — triggers file download via Blob URL (`json` | `csv` | `md` | `html`)
-
----
-
-#### `50_runtime.js` — Runtime
-
-The initialization and event-binding layer. Runs last.
-
-**Lifecycle:**
-
-```
-init()
- ├── ns.storage.load()       // restore persisted prefs
- ├── ns.ui.ensureUiRoot()    // create sidebar, toggle, focus/page-progress overlays if absent
- ├── bindUi()                // attach all event listeners (incl. collections drag-and-drop)
- ├── ns.features.updateThemeUi()
- ├── ns.features.setCompact()
- ├── ns.features.switchTab()
- ├── syncSidebarVisibility()
- ├── refreshMessages()       // also opportunistically updates the conversation search index
- ├── startObserver()         // MutationObserver on chat container + page-progress scroll binding
- ├── startRouteWatcher()     // setInterval polling for SPA navigation
- └── startThemeWatcher()     // MutationObserver on <html> class changes
-```
-
-**Route Detection:**
-ChatGPT is a SPA. A `setInterval` (800 ms) compares `location.href` to the last known URL. On change, it resets conversation state, invalidates the container cache, reloads bookmarks for the new conversation, re-observes, and — if the **Auto-open** preference is on and the new conversation already has messages — opens the sidebar automatically.
-
-**MutationObserver:**
-Watches the chat container for `childList` + `subtree` mutations. When the sidebar is open, mutations trigger a debounced `refreshMessages()` call (200 ms default).
-
-**Page reading-progress bar:**
-`bindPageProgress(container)` attaches a passive, `requestAnimationFrame`-throttled `scroll` listener to the chat container (rebinding if the container instance changes across route changes) and drives `#jtch-page-progress-fill`'s width from `scrollTop`/`scrollHeight`.
-
-**Collections drag-and-drop:**
-Bookmarked message rows are `draggable`; `dragstart` stores the message index, and dropping onto a collection chip in `#collections-row` calls `assignBookmarkToCollection`.
-
-**Resize:**
-`mousedown` on `#sidebar-resize-handle` begins a resize session. `mousemove` on both `document` and `window` updates `sidebarWidth` live. `mouseup` persists the final width to storage.
-
-**Cleanup:**
-Most event listeners are registered via a `listen()` helper that pushes the corresponding `removeEventListener` call into `state.runtime.cleanupFns`; the page-progress scroll listener additionally swaps itself out immediately when the chat container changes. The `cleanup()` function drains `cleanupFns` on `beforeunload`.
-
-**Chrome message bridge:**
-```js
-chrome.runtime.onMessage.addListener((message) => {
-  if (message?.action === 'toggle-sidebar') toggleSidebar();
-});
-```
-This allows the service worker to forward keyboard commands to the content script.
-
----
-
-### Build Pipeline
-
-The build produces three root-level files consumed directly by `manifest.json`:
-
-```
-src/content/00_core.js       ┐
-src/content/10_storage.js    │
-src/content/15_analytics.js  │
-src/content/20_dom.js        ├─ scripts/build-content.js ──► content_script.js
-src/content/25_ai.js         │                              ► content_script.min.js (terser)
-src/content/30_ui.js         │
-src/content/35_ui_charts.js  │
-src/content/40_features.js   │
-src/content/50_runtime.js    ┘
-
-src/service_worker.js ──────── scripts/build-service-worker.js ──► service_worker.js
-
-src/style.css ──────────────── scripts/build-style.js ──────────► style.css
-                                                                  ► style.min.css (clean-css)
-```
-
-Files are concatenated in the numeric prefix order (`00_`, `10_`, `15_`, `20_`, `25_`, `30_`, `35_`, `40_`, `50_`). The order is critical: each module expects the namespace objects from earlier modules to already exist on `globalThis.__JTC__`.
-
----
-
-### Service Worker
-
-`src/service_worker.js` (built to `service_worker.js`) runs in the extension background context.
-
-**Responsibilities:**
-
-1. **Extension icon click** — `chrome.action.onClicked` fires `sendToggle(tab.id)` to the active ChatGPT tab
-2. **Keyboard command** — `chrome.commands.onCommand` handles the `toggle-sidebar` command (bound to `Ctrl+J` / `Cmd+J` in `manifest.json`) and routes it the same way
-
-**Tab filtering:** Only tabs whose URL contains `chat.openai.com` or `chatgpt.com` receive messages. All others are ignored.
-
-**Test hook:** When `globalThis.__CHRONOCHAT_TEST__` is set, the internal API is exposed as `globalThis.__ChronoChatServiceWorkerTestApi`.
-
----
-
-### Styling System
-
-`src/style.css` uses vanilla CSS with `!important` declarations throughout. This is intentional: because the stylesheet is injected into a third-party page, `!important` prevents ChatGPT's own styles from winning specificity battles.
-
-**Theming model:**
-
-The sidebar and toggle button carry either `theme-dark` or `theme-light` class. All colour overrides are expressed as descendant selectors under `.theme-light`, with dark as the default. There are no CSS variables — every value is a literal `rgba()` to ensure no leakage from the host page's custom property scope.
-
-**Key CSS classes:**
-
-| Selector | Purpose |
-|---|---|
-| `#chatgpt-nav-toggle` | Floating pill button (fixed, top-right) |
-| `#chatgpt-nav-sidebar` | Main sidebar panel (fixed, full-height, right edge) |
-| `.jtch-header` | Sticky header region containing all controls |
-| `.jtch-tab-nav` / `.jtch-tab-btn` | Messages / Stats / Templates tab bar |
-| `.jtch-filter-group` | 4-column grid of filter pills (`All` / `You` / `AI` / `★ Saved`) |
-| `.jtch-collections-row` / `.jtch-collection-chip` | Bookmark-collection chips shown for the `★ Saved` filter; drag targets for drag-and-drop filing |
-| `.jtch-search-row` | 2-column grid: search wrap (icon + input + clear) and toggle group (regex / case / 🌐 cross-conversation) |
-| `.jtch-list` | Scrollable message list (`overflow-y: auto`) |
-| `.jtch-item` | Individual message row with role badge, preview text, and bookmark/copy actions |
-| `.jtch-role-badge` | Pill label showing `You` or `AI` |
-| `.jtch-stats-panel` / `.jtch-timeline` / `.jtch-heatmap` | Analytics tab: stat cards, word-ratio ring, per-message timeline, density heatmap, bar chart, topic tags |
-| `.jtch-conv-result` | Row rendered in place of the message list when cross-conversation search is active |
-| `#jtch-page-progress` | Fixed page-level reading-progress bar at the top of the ChatGPT page |
-| `#jtch-focus-overlay` / `.jtch-focus-dimmed` | Focus-mode dimming overlay and per-message dim class (applied directly to ChatGPT's own message nodes) |
-| `.jtch-resize-handle` | 8 px wide invisible drag target on left edge of sidebar |
-| `.jtch-target-highlight` | Pulse animation applied to the jumped-to message node |
-| `.jtch-resizing *` | Disables `user-select` during resize drag |
-
-**Responsive breakpoint:**
-
-```css
-@media (max-width: 780px) {
-  #chatgpt-nav-sidebar { width: min(92vw, 360px) !important; }
-  #chatgpt-nav-toggle  { bottom: 18px; top: auto; }
-}
+├── assets/                     # Icons, brand, GitHub assets
+├── scripts/                    # Build & packaging scripts
+├── packages/                   # Distributable zip output
+└── tests/                      # Jest integration & unit tests
 ```
 
 ---
 
 ## Configuration Reference
 
-These values live in `ns.config` (`src/content/00_core.js`) and control runtime behaviour:
+Runtime tuning values live in `ns.config` (`src/content/00_core.js`):
 
 | Key | Default | Description |
 |---|---|---|
-| `sidebarWidth` | `340` | Initial sidebar width in pixels |
-| `sidebarMinWidth` | `280` | Minimum drag-resize width |
-| `sidebarMaxWidth` | `560` | Maximum drag-resize width |
-| `debounceDelay` | `200` | Milliseconds to debounce DOM mutation refreshes |
-| `observerRetryDelay` | `1500` | Milliseconds to wait before retrying `startObserver()` when the chat container is not yet available |
-| `highlightDuration` | `1200` | Milliseconds for the jump-target pulse animation |
-| `badgeFadeDuration` | `1800` | Milliseconds for any badge fade transitions |
-| `virtualListThreshold` | `80` | Message count above which virtual paging is applied |
-| `virtualListPageSize` | `60` | Number of messages shown per virtual page |
-| `maxPreviewLength` | `160` | Hard cap on preview character count |
-| `templateMaxCount` | `100` | Soft cap on stored prompt templates |
+| `sidebarWidth` | `340` | Initial sidebar width (px) |
+| `sidebarMinWidth` | `280` | Minimum resize width |
+| `sidebarMaxWidth` | `560` | Maximum resize width |
+| `debounceDelay` | `200` | Debounce for DOM mutation refreshes (ms) |
+| `observerRetryDelay` | `1500` | Retry delay when chat container isn't found yet (ms) |
+| `highlightDuration` | `1200` | Jump-target pulse animation duration (ms) |
+| `virtualListThreshold` | `80` | Message count above which virtual paging kicks in |
+| `virtualListPageSize` | `60` | Messages rendered per virtual page |
+| `maxPreviewLength` | `160` | Max characters shown in message previews |
+| `templateMaxCount` | `100` | Soft cap on saved prompt templates |
 | `bookmarkMaxPerConversation` | `500` | Soft cap on bookmarks per conversation |
-| `maxIndexedConversations` | `50` | Most-recently-visited conversations kept in the multi-conversation search index (LRU-evicted) |
-| `convIndexSnippetLength` | `2000` | Max characters of searchable snippet text stored per indexed conversation |
-| `heatmapBuckets` | `24` | Number of buckets the conversation-heatmap density strip is divided into |
-
----
-
-## Storage Schema
-
-All keys are prefixed `jtch_v3_` to namespace them away from the host page's own `localStorage` usage.
-
-| Key | Type | Description |
-|---|---|---|
-| `jtch_v3_prefs` | `{ compact, previewLen, focusMode, statsVisible, activeTab, autoOpen }` | User UI preferences |
-| `jtch_v3_theme` | `"dark" \| "light" \| "system-like"` | Theme override preference |
-| `jtch_v3_sidebar_width` | `number` | Persisted sidebar width in pixels |
-| `jtch_v3_bm_{conversationId}` | `{ [messageIndex]: { note, collectionId, createdAt } }` | Per-conversation bookmarks, keyed by message index |
-| `jtch_v3_collections` | `[{ id, name, color, createdAt }]` | Named bookmark collections |
-| `jtch_v3_templates` | `[{ id, name, category, content, usageCount, isBuiltIn, createdAt }]` | Prompt template library (built-ins merged in automatically) |
-| `jtch_v3_conv_index` | `{ [conversationId]: { title, snippet, messageCount, updatedAt } }` | Opportunistic index of conversations visited with GPTLens active, used by multi-conversation search; capped at `maxIndexedConversations` entries |
-
-Values are normalized on load: unknown theme strings default to `"system-like"`, out-of-range widths are clamped, and missing prefs fall back to defaults. Nothing in this schema is ever sent anywhere — it's all local `chrome.storage.local` (falling back to `localStorage`).
+| `maxIndexedConversations` | `50` | Conversations kept in the search index (LRU-evicted) |
+| `heatmapBuckets` | `24` | Buckets used for the density heatmap |
 
 ---
 
 ## Testing
 
-Tests live in `tests/` and use **Jest 29** with the **jsdom** environment. Babel (`@babel/preset-env`) transpiles modules for the Node.js test runner.
-
-### Test Files
+Tests run under **Jest 29** with the **jsdom** environment, transpiled via Babel.
 
 | File | Coverage |
 |---|---|
-| `content-script.integration.test.js` | Full sidebar lifecycle: search (plain, regex, case), keyboard navigation, route changes, sidebar toggle visibility, drag resize, DOM deduplication, code block handling, UI artifact filtering |
-| `export-and-storage.integration.test.js` | Export payload shape, CSV injection sanitization, `chrome.storage.local` preference loading |
-| `features-v3.integration.test.js` | Bookmarks (button + `b` key + filter + export), templates (built-ins, CRUD, clipboard), analytics/stats rendering, AI-summary extractive fallback, focus mode, shortcut-help overlay, tab switching |
-| `features-v4.integration.test.js` | Collections (create/assign/filter/delete), timeline + heatmap rendering and click-to-jump, multi-conversation index + cross-conv search, page-level reading-progress bar, rich-text vs. plain-text clipboard copy, auto-open on route change |
-| `service-worker.test.js` | Command routing to active tab, unsupported tab rejection |
-| `build-and-style.test.js` | No remote CSS imports, build script references in `package.json`, icon file existence |
+| `content-script.integration.test.js` | Sidebar lifecycle, search, navigation, route changes, resize, dedup |
+| `export-and-storage.integration.test.js` | Export payload shape, CSV sanitization, storage loading |
+| `features-v3.integration.test.js` | Bookmarks, templates, analytics, AI summary fallback, focus mode |
+| `features-v4.integration.test.js` | Collections, timeline/heatmap, cross-conversation search, page progress |
+| `service-worker.test.js` | Command routing, tab filtering |
+| `build-and-style.test.js` | Build contract & asset integrity |
 
-### Test Helpers (`tests/helpers/runtime.js`)
-
-| Export | Description |
-|---|---|
-| `loadChronoChat(options)` | Bootstraps the full content script in jsdom with a mock Chrome API and optional HTML fixture and storage seed. Returns `{ ns, api, chrome }`. |
-| `loadServiceWorker(chromeMock)` | Loads the service worker module in isolation. Returns the internal test API. |
-| `flushAsync()` | Awaits two `setTimeout(0)` ticks to drain the microtask and timer queues after async operations. |
-| `createChromeMock(storageSeed)` | Builds a jest mock for `chrome.storage.local`, `chrome.runtime.onMessage`. |
-| `createConversationDom(messages)` | Utility to build a minimal ChatGPT-like DOM from a message array. |
-
-### Coverage Thresholds
-
-```json
-"branches":   50,
-"functions":  65,
-"lines":      65,
-"statements": 65
+```bash
+npm test                 # Run all tests with coverage
+npm run test:watch       # Watch mode
+npm test -- --runInBand  # Serialized run (shared DOM globals)
 ```
+
+**Coverage thresholds:** 65% lines/functions/statements, 50% branches.
 
 ---
 
 ## Scripts Reference
 
 ```bash
-npm test                   # Run all tests with coverage
-npm run test:watch         # Jest in watch mode
-npm run build              # Full production build (content + sw + style + minify)
-npm run build:content      # Concatenate src/content/*.js → content_script.js
-npm run build:service-worker  # Copy src/service_worker.js → service_worker.js
-npm run build:style        # Copy src/style.css → style.css
-npm run build:minify       # Minify JS and CSS outputs
-npm run build:minify:js    # terser content_script.js → content_script.min.js
-npm run build:minify:css   # clean-css style.css → style.min.css
-npm run package:extension  # Package root files into packages/chronochat-extension.zip
-npm run validate           # npm test --runInBand && npm run build
+npm test                      # Run all tests with coverage
+npm run test:watch            # Jest in watch mode
+npm run build                 # Full production build
+npm run build:content         # Build content script
+npm run build:service-worker  # Build service worker
+npm run build:style           # Build stylesheet
+npm run build:minify          # Minify JS + CSS outputs
+npm run package:extension     # Package into a distributable zip
+npm run validate              # Test + build in one gate
 ```
 
 ---
 
 ## Contributing
 
-- Keep UI changes visually aligned with ChatGPT — prefer neutral surfaces over brand-heavy colours
-- Use selector-first DOM parsing with multiple fallback selectors to stay resilient across ChatGPT updates
-- Keep global preferences (`compact`, `previewLen`, `themePreference`, `sidebarWidth`, `autoOpen`) separate from transient UI state (`selectedMessageIndex`, `search.term`, `crossConvSearch`)
-- The multi-conversation search index only ever stores conversations the user has personally opened with the sidebar active — never crawl or fetch conversations the user hasn't viewed
-- Add integration tests for behaviour changes rather than source-inspection assertions
-- Run `npm run validate` before submitting a PR — it enforces both test coverage and a clean build
-- Do not add remote font or script imports to `style.css` or any source file (enforced by `build-and-style.test.js`)
-- The build order of `src/content/*.js` is fixed by numeric prefix; new modules must fit into this sequence
+Contributions are welcome! A few guidelines to keep things consistent:
+
+- Keep UI changes visually aligned with ChatGPT's own interface — prefer neutral surfaces over brand-heavy colors
+- Use selector-first DOM parsing with fallback selectors to stay resilient across ChatGPT's frequent DOM changes
+- Keep persistent preferences (`compact`, `previewLen`, `themePreference`, `sidebarWidth`, `autoOpen`) separate from transient UI state (`selectedMessageIndex`, `search.term`)
+- The multi-conversation search index should only ever store conversations the user has personally opened — never crawl or fetch conversations the user hasn't viewed
+- Add integration tests for behavior changes rather than source-inspection assertions
+- Run `npm run validate` before opening a PR
+- Do not add remote font or script imports to any source file
+- Respect the fixed numeric-prefix load order when adding new content-script modules
+
+---
+
+## Roadmap
+
+- [ ] Firefox / Manifest V2 compatibility layer
+- [ ] Optional end-to-end encrypted sync across devices
+- [ ] Additional export formats (Notion, Obsidian)
+- [ ] Configurable keyboard shortcut bindings
 
 ---
 
 ## License
 
-MIT
+Distributed under the **MIT License**. See `LICENSE` for details.
